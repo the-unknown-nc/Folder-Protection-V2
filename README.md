@@ -21,11 +21,8 @@ Run the installer as your normal user (not with sudo).
 ```
 Desktop/
 └── Important/
-    ├── AI          <- launchable : standalone assistant (ALONE file)
-    ├── CREATE      <- launchable : create logbooks / projects
-    ├── SELECT      <- launchable : select month and logbook
-    ├── SAVE        <- launchable : encrypted save
-    ├── ADMIN       <- launchable : admin panel
+    ├── MAIN         <- the single launchable : dark menu that opens
+    │                   SELECT / CREATE / AI / SAVE / ADMIN
     ├── .core/      <- application engine (hidden)
     └── December 2026/          <- one folder per month (English name)
         └── SI/
