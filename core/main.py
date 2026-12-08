@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""MAIN menu: the single launchable. Opens the dark menu that spawns
-CREATE / SELECT / AI / SAVE / ADMIN."""
+"""MAIN - the single launchable file. Lives at the top of the Important
+folder (or next to core/ in the repository) and opens the dark menu that
+spawns SELECT / CREATE / AI / SAVE / ADMIN. Run it with: python3 main.py"""
 
 import os
 import subprocess
 import sys
 import tkinter as tk
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+if os.path.isfile(os.path.join(HERE, "common.py")):
+    CORE = HERE
+else:
+    CORE = os.path.join(HERE, ".core")
+if not os.path.isdir(CORE):
+    sys.exit("Core engine not found next to main.py (expected .core folder).")
+sys.path.insert(0, CORE)
+
 import common
 import theme
-
-HERE = os.path.dirname(os.path.abspath(__file__))
 
 APPS = [
     ("SELECT", "Open a month and pick your logbook", "selector.py", "blue"),
@@ -23,7 +30,7 @@ APPS = [
 
 
 def launch(script):
-    subprocess.Popen([sys.executable, os.path.join(HERE, script)],
+    subprocess.Popen([sys.executable, os.path.join(CORE, script)],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

@@ -27,17 +27,9 @@ echo "[*] Copying engine to $CORE"
 cp "$HERE"/core/*.py "$CORE"/
 chmod 644 "$CORE"/*.py
 
-echo "[*] Creating the launchable file"
-make_launcher() {
-    local name="$1" script="$2"
-    cat > "$IMPORTANT/$name" <<EOF
-#!/bin/bash
-exec python3 "\$(dirname "\$0")/.core/$script"
-EOF
-    chmod +x "$IMPORTANT/$name"
-}
-
-make_launcher "MAIN" "main.py"
+echo "[*] Placing main.py at the top of Important"
+cp "$HERE"/core/main.py "$IMPORTANT/main.py"
+chmod +x "$IMPORTANT/main.py"
 
 echo "[*] Creating the current month folder"
 python3 - "$IMPORTANT" <<'PYEOF'
@@ -50,5 +42,7 @@ PYEOF
 
 echo ""
 echo "[+] Installation complete."
-echo "    One launchable file in $IMPORTANT :"
-echo "      MAIN    - menu that launches CREATE / SELECT / AI / SAVE / ADMIN"
+echo "    One launchable Python file in $IMPORTANT :"
+echo "      main.py - run it with : python3 main.py"
+echo "                (or double-click -> Execute)"
+echo "      It opens the menu : SELECT / CREATE / AI / SAVE / ADMIN"

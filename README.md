@@ -21,8 +21,8 @@ Run the installer as your normal user (not with sudo).
 ```
 Desktop/
 └── Important/
-    ├── MAIN         <- the single launchable : dark menu that opens
-    │                   SELECT / CREATE / AI / SAVE / ADMIN
+    ├── main.py      <- the single launchable (python3 main.py) : dark
+    │                   menu opening SELECT / CREATE / AI / SAVE / ADMIN
     ├── .core/      <- application engine (hidden)
     └── December 2026/          <- one folder per month (English name)
         └── SI/
