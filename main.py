@@ -11,10 +11,12 @@ import tkinter as tk
 HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.isfile(os.path.join(HERE, "common.py")):
     CORE = HERE
-else:
+elif os.path.isdir(os.path.join(HERE, ".core")):
     CORE = os.path.join(HERE, ".core")
-if not os.path.isdir(CORE):
-    sys.exit("Core engine not found next to main.py (expected .core folder).")
+elif os.path.isdir(os.path.join(HERE, "core")):
+    CORE = os.path.join(HERE, "core")
+else:
+    sys.exit("Core engine not found next to main.py (expected core/ or .core).")
 sys.path.insert(0, CORE)
 
 import common

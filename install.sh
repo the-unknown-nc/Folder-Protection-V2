@@ -28,7 +28,7 @@ cp "$HERE"/core/*.py "$CORE"/
 chmod 644 "$CORE"/*.py
 
 echo "[*] Placing main.py at the top of Important"
-cp "$HERE"/core/main.py "$IMPORTANT/main.py"
+cp "$HERE"/main.py "$IMPORTANT/main.py"
 chmod +x "$IMPORTANT/main.py"
 
 echo "[*] Creating the current month folder"

@@ -252,7 +252,7 @@ class BarChart(tk.Canvas):
 def slider(parent, from_=0, to=100, cmd=None, initial=0):
     s = tk.Scale(parent, from_=from_, to=to, orient="horizontal", command=cmd,
                  bg=parent["bg"], fg=TXT, troughcolor=BG2, highlightthickness=0,
-                 activebackground=BLUE, bg=parent["bg"],
+                 activebackground=BLUE,
                  font=("Segoe UI", 8), length=240, showvalue=True,
                  bd=0, sliderrelief="flat")
     s.configure(troughcolor=BG2)
